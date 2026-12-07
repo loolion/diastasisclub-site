@@ -1,0 +1,130 @@
+---
+// Seule adresse à changer si le destinataire du formulaire change.
+const EXPERTS_FORM_ACTION = 'https://formsubmit.co/contact@diastasisclub.com';
+
+const site = Astro.site;
+if (!site) {
+  throw new Error('Astro.site est requis pour l’adresse de retour du formulaire.');
+}
+const nextUrl = new URL('/experts/merci/', site).href;
+
+const professions = [
+  'Kinésithérapeute',
+  'Sage-femme',
+  'Médecin généraliste',
+  'Gynécologue',
+  'Chirurgien viscéral',
+  'Autre',
+];
+
+const contributions = [
+  { id: 'contrib-articles', name: 'Relire des articles', label: 'Relire des articles' },
+  { id: 'contrib-posts', name: 'Relire des posts', label: 'Relire des posts' },
+  {
+    id: 'contrib-questions',
+    name: 'Répondre à des questions générales en vidéo ou en live',
+    label: 'Répondre à des questions générales en vidéo ou en live',
+  },
+  { id: 'contrib-autre', name: 'Autre contribution', label: 'Autre' },
+];
+
+const availability = [
+  { id: 'temps-1', label: '1 h par mois' },
+  { id: 'temps-2', label: '2 à 3 h par mois' },
+  { id: 'temps-3', label: 'Plus' },
+];
+
+const consent =
+  'J’accepte que DiastasisClub utilise ces informations uniquement pour organiser le comité de relecture. Mon nom ne sera publié qu’avec mon accord.';
+---
+
+<form class="experts-form" action={EXPERTS_FORM_ACTION} method="POST" accept-charset="UTF-8">
+  <input type="hidden" name="_subject" value="Nouvelle candidature DiastasisClub Experts" />
+  <input type="hidden" name="_template" value="table" />
+  <input type="hidden" name="_captcha" value="true" />
+  <input type="hidden" name="_next" value={nextUrl} />
+  <p class="form-honey" aria-hidden="true">
+    <label for="experts-honey">Ne pas remplir</label>
+    <input id="experts-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" />
+  </p>
+
+  <div class="form-field">
+    <label for="expert-nom">Prénom et nom (obligatoire)</label>
+    <input id="expert-nom" name="Prénom et nom" type="text" required autocomplete="name" />
+  </div>
+
+  <div class="form-field">
+    <label for="expert-profession">Profession (obligatoire)</label>
+    <select id="expert-profession" name="Profession" required>
+      <option value="">Choisir</option>
+      {professions.map((profession) => <option value={profession}>{profession}</option>)}
+    </select>
+  </div>
+
+  <div class="form-field">
+    <label for="expert-specialite">
+      Spécialité ou formation en lien avec le périnée, la paroi abdominale ou le post-partum
+    </label>
+    <textarea id="expert-specialite" name="Spécialité ou formation" rows="5"></textarea>
+  </div>
+
+  <div class="form-field">
+    <label for="expert-ville">Ville ou région d’exercice</label>
+    <input id="expert-ville" name="Ville ou région" type="text" autocomplete="address-level2" />
+  </div>
+
+  <div class="form-field">
+    <label for="expert-rpps">Numéro RPPS ou ADELI (obligatoire)</label>
+    <input
+      id="expert-rpps"
+      name="Numéro RPPS ou ADELI"
+      type="text"
+      required
+      autocomplete="off"
+      spellcheck="false"
+      aria-describedby="rpps-aide"
+    />
+    <p id="rpps-aide" class="form-help">Pour vérifier ton exercice.</p>
+  </div>
+
+  <fieldset>
+    <legend>Comment tu aimerais contribuer</legend>
+    {
+      contributions.map((item) => (
+        <div class="choice">
+          <input id={item.id} type="checkbox" name={item.name} value="oui" />
+          <label for={item.id}>{item.label}</label>
+        </div>
+      ))
+    }
+  </fieldset>
+
+  <fieldset>
+    <legend>Temps disponible</legend>
+    {
+      availability.map((item) => (
+        <div class="choice">
+          <input id={item.id} type="radio" name="Temps disponible" value={item.label} />
+          <label for={item.id}>{item.label}</label>
+        </div>
+      ))
+    }
+  </fieldset>
+
+  <div class="form-field">
+    <label for="expert-email">E-mail de contact (obligatoire)</label>
+    <input id="expert-email" name="email" type="email" required autocomplete="email" />
+  </div>
+
+  <div class="choice">
+    <input id="expert-accord" type="checkbox" name="Accord" value={consent} required />
+    <label for="expert-accord">{consent}</label>
+  </div>
+
+  <button class="button" type="submit">Envoyer ma candidature</button>
+</form>
+<p class="form-note">
+  Ces informations sont transmises par le service FormSubmit à
+  <a href="mailto:contact@diastasisclub.com">contact@diastasisclub.com</a>. Elles servent uniquement à organiser le comité de relecture. Elles ne sont ni publiées ni partagées sans accord. Tu peux demander leur suppression à
+  <a href="mailto:contact@diastasisclub.com">contact@diastasisclub.com</a>.
+</p>

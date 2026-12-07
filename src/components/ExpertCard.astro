@@ -1,0 +1,49 @@
+---
+import { formatDate, isoDate } from '../lib/dates';
+import { expertInitials, type Expert } from '../lib/experts';
+
+interface Props {
+  expert: Expert;
+}
+
+const { expert } = Astro.props;
+const { name, profession, specialty, location, photo, bio, url, joined } = expert.data;
+const paragraphs = bio
+  .split(/\n{2,}/)
+  .map((paragraph) => paragraph.trim())
+  .filter(Boolean);
+---
+
+<li class="expert-card">
+  <div class="expert-person">
+    {
+      photo ? (
+        <img src={photo} alt="" width="72" height="72" />
+      ) : (
+        <span class="expert-initials" aria-hidden="true">
+          {expertInitials(name)}
+        </span>
+      )
+    }
+    <div>
+      <h3>{name}</h3>
+      <p class="expert-role">{profession}</p>
+    </div>
+  </div>
+  <p class="expert-meta">{specialty}</p>
+  <p class="expert-meta">{location}</p>
+  {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  {
+    url ? (
+      <p>
+        <a href={url} target="_blank" rel="noopener noreferrer">
+          Page professionnelle
+          <span class="sr-only"> (nouvelle fenêtre)</span>
+        </a>
+      </p>
+    ) : null
+  }
+  <p class="expert-joined">
+    <time datetime={isoDate(joined)}>Arrivée le {formatDate(joined)}</time>
+  </p>
+</li>

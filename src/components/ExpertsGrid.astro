@@ -1,0 +1,27 @@
+---
+import ExpertCard from './ExpertCard.astro';
+import type { Expert } from '../lib/experts';
+
+interface Props {
+  experts: Expert[];
+  joinHref: string;
+}
+
+const { experts, joinHref } = Astro.props;
+---
+
+{
+  experts.length === 0 ? (
+    <div class="experts-empty">
+      <p>
+        Les premiers experts arrivent bientôt. Tu es professionnelle ou professionnel de santé ? <a href={joinHref}>Rejoins-nous</a>.
+      </p>
+    </div>
+  ) : (
+    <ul class="expert-grid">
+      {experts.map((expert) => (
+        <ExpertCard expert={expert} />
+      ))}
+    </ul>
+  )
+}

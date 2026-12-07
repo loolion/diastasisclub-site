@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import ExpertsForm from '../../components/ExpertsForm.astro';
+import ExpertsGrid from '../../components/ExpertsGrid.astro';
+import { getExperts } from '../../lib/experts';
+
+const experts = await getExperts();
+const description =
+  'DiastasisClub Experts est le comité de relecture du média. Il est en cours de constitution. Le site informe et ne remplace pas une consultation.';
+---
+
+<Base title="DiastasisClub Experts" description={description}>
+  <div class="wrap">
+    <header class="page-intro experts-lead">
+      <h1>DiastasisClub Experts</h1>
+      <p>DiastasisClub Experts est le comité de relecture du média. Il est en cours de constitution.</p>
+      <p>Une fiche n’est publiée qu’avec l’accord de la personne.</p>
+      <p>
+        <a class="button experts-join" href="#rejoindre">Rejoindre DiastasisClub Experts</a>
+      </p>
+    </header>
+
+    <section class="section" aria-labelledby="nos-experts">
+      <h2 id="nos-experts">Nos experts</h2>
+      <ExpertsGrid experts={experts} joinHref="#rejoindre" />
+    </section>
+
+    <section class="section experts-narrow" aria-labelledby="role-comite">
+      <h2 id="role-comite">Le rôle du comité</h2>
+      <p>
+        Le comité relit les articles et les posts, avant ou après publication. Il signale les erreurs et les formulations à revoir. Il ne donne pas d’avis médical individuel au public.
+      </p>
+      <p>
+        Il cherche des kinésithérapeutes, des sages-femmes, des médecins et des chirurgiens viscéraux. D’autres soignants peuvent aussi écrire. Une candidature ne réserve pas une place.
+      </p>
+      <p>
+        Quand une relecture aura eu lieu, l’article l’indiquera. Le nom de la personne n’y figure qu’avec son accord. Aujourd’hui, les articles affichent « Relecture par un professionnel de santé : bientôt ».
+      </p>
+      <p>DiastasisClub informe. Ce site ne remplace pas une consultation.</p>
+    </section>
+
+    <section class="section experts-narrow" id="rejoindre" tabindex="-1" aria-labelledby="rejoindre-titre">
+      <h2 id="rejoindre-titre">Rejoindre DiastasisClub Experts</h2>
+      <p>
+        Tu es professionnelle ou professionnel de santé ? Envoie ta candidature avec ce formulaire. On te répond par e-mail.
+      </p>
+      <ExpertsForm />
+    </section>
+  </div>
+</Base>

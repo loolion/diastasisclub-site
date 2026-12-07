@@ -342,6 +342,203 @@ a:hover {
   max-width: 42rem;
 }
 
+.experts-lead {
+  padding-bottom: 2rem;
+}
+
+.experts-narrow {
+  max-width: var(--reading);
+}
+
+.experts-empty {
+  max-width: 42rem;
+  margin: 0;
+  padding: 1.15rem 1.2rem 1.15rem 1.15rem;
+  background: var(--paper);
+  border-left: 3px solid var(--terracotta);
+  border-radius: 0 14px 14px 0;
+  box-shadow: var(--shadow);
+}
+
+.experts-empty p {
+  margin: 0;
+}
+
+.expert-grid {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.expert-card {
+  background: var(--paper);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 1.25rem 1.2rem 1.1rem;
+  margin: 0;
+}
+
+.expert-person {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  margin-bottom: 0.9rem;
+}
+
+.expert-person > div {
+  min-width: 0;
+}
+
+.expert-person img,
+.expert-initials {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  flex: none;
+}
+
+.expert-person img {
+  object-fit: cover;
+  background: var(--sable);
+}
+
+.expert-initials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--teal);
+  color: var(--sable);
+  font-family: 'Manrope Variable', Manrope, sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+}
+
+.expert-card h3 {
+  margin: 0 0 0.15rem;
+}
+
+.expert-role {
+  margin: 0;
+  color: var(--teal);
+  font-weight: 650;
+}
+
+.expert-meta {
+  margin: 0 0 0.25rem;
+}
+
+.expert-joined {
+  margin-top: 0.85rem;
+  margin-bottom: 0;
+  color: var(--teal);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.expert-card p:last-child {
+  margin-bottom: 0;
+}
+
+#rejoindre {
+  scroll-margin-top: 1.25rem;
+}
+
+.experts-form {
+  background: var(--paper);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 1.2rem 1.15rem 1.35rem;
+}
+
+.experts-form fieldset {
+  border: 0;
+  margin: 0 0 1rem;
+  padding: 0;
+  min-width: 0;
+}
+
+.form-field {
+  margin-bottom: 1rem;
+}
+
+.form-field > label,
+.experts-form legend {
+  display: block;
+  font-weight: 650;
+  margin-bottom: 0.35rem;
+  line-height: 1.4;
+  padding: 0;
+}
+
+.experts-form input[type='text'],
+.experts-form input[type='email'],
+.experts-form select,
+.experts-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--sable);
+  color: var(--ink);
+  font: inherit;
+}
+
+.experts-form textarea {
+  min-height: 8.5rem;
+  resize: vertical;
+}
+
+.form-help {
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+}
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  min-height: 44px;
+  margin: 0 0 0.35rem;
+}
+
+.choice input {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: 0.35rem;
+  flex: none;
+  accent-color: var(--teal);
+}
+
+.experts-form .choice label {
+  display: block;
+  margin: 0;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.experts-form .button {
+  margin-top: 0.35rem;
+}
+
+button.button {
+  border: 0;
+  cursor: pointer;
+}
+
+.form-honey {
+  display: none;
+}
+
+.form-note {
+  margin-top: 0.95rem;
+  font-size: 0.98rem;
+}
+
 .social-list {
   display: grid;
   gap: 0.9rem;
@@ -615,6 +812,14 @@ a:hover {
     grid-template-columns: 1fr 1fr;
   }
 
+  .expert-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .expert-grid:has(> :only-child) {
+    grid-template-columns: minmax(0, 40rem);
+  }
+
   .footer-grid {
     grid-template-columns: 1fr auto;
     align-items: end;
@@ -645,12 +850,27 @@ a:hover {
     padding-block: 3.25rem 3.5rem;
   }
 
+  .page-intro.experts-lead {
+    padding-bottom: 2.25rem;
+  }
+
   .principles {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .expert-grid:has(> :nth-child(3)) {
     grid-template-columns: 1fr 1fr 1fr;
   }
 
   .principles li {
     padding-bottom: 0.8rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .experts-join,
+  .experts-form .button {
+    width: 100%;
   }
 }
 
