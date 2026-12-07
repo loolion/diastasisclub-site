@@ -42,17 +42,34 @@ Pendant la grossesse, l’utérus qui grandit écarte souvent les deux muscles d
 
 Après l’accouchement, un écart peut encore être mesuré. Les pourcentages que l’on croise varient beaucoup, selon la façon de mesurer et selon le seuil choisi pour dire qu’il y a un diastasis.
 
-Un exemple précis : l’étude de [Mota et ses collègues, publiée en 2015](https://doi.org/10.1016/j.math.2014.09.002). Elle a suivi 84 femmes primipares, c’est-à-dire des femmes qui attendaient leur premier enfant. L’écart a été mesuré par échographie, au repos, à 2 cm sous le nombril. Le diastasis y était défini par un écart supérieur à 16 mm.
+### Un exemple précis : l’étude de [Mota et ses collègues (2015)](https://doi.org/10.1016/j.math.2014.09.002)
 
-Avec ce seuil, à cet endroit, et au repos : 52,4 % des participantes avaient un écart supérieur à 16 mm à 6-8 semaines après l’accouchement, et 39,3 % à 6 mois.
+**Qui :** 84 femmes en bonne santé, qui attendaient leur premier enfant.
 
-Ces chiffres décrivent ce groupe, mesuré ainsi. Ils ne décrivent pas toutes les femmes, et ils ne décrivent pas ta situation. La baisse entre 6-8 semaines et 6 mois ne dit pas que chaque femme suit le même calendrier.
+**Ce qui est mesuré :** l’écart entre les deux grands droits, par échographie, au repos. Les chercheurs parlent de diastasis quand l’écart dépasse 16 mm, mesuré 2 cm sous le nombril.
 
-Une réserve doit rester visible. 16 mm, ce n’est pas le même seuil que les 2 cm de la Société européenne de hernie. 16 mm, c’est 1,6 cm. Un écart peut donc être compté dans les pourcentages de Mota et rester en dessous du repère européen de 2 cm. Autre seuil, autre méthode : on ne plaque pas ces pourcentages sur la définition de 2 cm.
+**Quand :**
+- à 35 semaines de grossesse ;
+- 6 à 8 semaines après l’accouchement ;
+- 12 à 14 semaines après ;
+- 24 à 26 semaines après (environ 6 mois).
 
-La mesure porte en plus sur un seul niveau, 2 cm sous le nombril, et sur une image au repos. Ce n’est pas une description de toute la ligne blanche, ni de ce que tu ressens quand tu bouges.
+**Résultats :**
+- à 35 semaines de grossesse, toutes les participantes avaient un diastasis selon ce seuil (100 %) ;
+- 6 à 8 semaines après l’accouchement : 52,4 % ;
+- à 6 mois : 39 %.
 
-Les mêmes pourcentages, avec le même seuil et le même site de mesure, sont repris dans une [revue publiée en 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8370915/), en accès libre. On ne lui emprunte pas d’autres conclusions.
+**Ce que l’étude conclut :**
+- le diastasis reste fréquent à 6 mois ;
+- à 6 mois, les femmes avec ou sans diastasis ne se distinguaient ni par leur poids avant la grossesse, ni par la prise de poids, le poids du bébé ou le tour de ventre ;
+- les femmes qui avaient encore un diastasis à 6 mois n’avaient pas plus de douleurs du bas du dos ou du bassin que les autres.
+
+**À garder en tête :**
+- ces chiffres décrivent ce groupe, mesuré de cette façon, pas toutes les femmes, ni ta situation ;
+- le seuil de 16 mm (1,6 cm) est plus bas que le repère européen de 2 cm : on ne peut pas plaquer ces pourcentages sur la définition à 2 cm ;
+- la mesure se fait à un seul endroit et au repos : elle ne décrit ni toute la ligne blanche, ni ce que tu ressens quand tu bouges.
+
+Les mêmes chiffres sont repris dans une [revue publiée en 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8370915/), en accès libre.
 
 ## Ce que l’on peut ressentir
 
