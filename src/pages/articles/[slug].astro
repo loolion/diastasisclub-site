@@ -1,0 +1,91 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import HealthNote from '../../components/HealthNote.astro';
+import { articlePath, getArticles } from '../../lib/articles';
+import { formatDate, isoDate } from '../../lib/dates';
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+const { title, description, date, author, sources } = article.data;
+const published = isoDate(date);
+const url = new URL(articlePath(article), Astro.site).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  datePublished: published,
+  dateModified: published,
+  inLanguage: 'fr-FR',
+  author: {
+    '@type': 'Organization',
+    name: author,
+    url: 'https://diastasisclub.com/',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'DiastasisClub',
+    url: 'https://diastasisclub.com/',
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://diastasisclub.com/brand/symbole.svg',
+    },
+  },
+  image: ['https://diastasisclub.com/og.png'],
+  mainEntityOfPage: url,
+  isAccessibleForFree: true,
+  citation: sources.map((source) => source.url),
+};
+---
+
+<Base
+  title={title}
+  description={description}
+  ogType="article"
+  publishedTime={published}
+  jsonLd={jsonLd}
+>
+  <article class="wrap">
+    <header class="article-header">
+      <nav class="crumbs" aria-label="Fil d’Ariane">
+        <a href="/">Accueil</a>
+        <span aria-hidden="true">/</span>
+        <a href="/articles/">Articles</a>
+      </nav>
+      <h1>{title}</h1>
+      <p class="byline">
+        <span class="author">{author}</span>
+        <span aria-hidden="true">·</span>
+        <time datetime={published}>{formatDate(date)}</time>
+      </p>
+      <p class="review">Relecture par un professionnel de santé : bientôt</p>
+    </header>
+    <HealthNote />
+    <div class="prose">
+      <Content />
+    </div>
+    <HealthNote />
+    <section class="sources" aria-labelledby="sources-titre">
+      <h2 id="sources-titre">Sources</h2>
+      <ol>
+        {
+          sources.map((source) => (
+            <li>
+              <a href={source.url}>{source.title}</a>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+  </article>
+</Base>
