@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { articlePath, getArticles } from '../../lib/articles';
+
+const articles = await getArticles();
+const description =
+  'Les articles de DiastasisClub pour comprendre le diastasis des grands droits, sans mythes ni culpabilité.';
+---
+
+<Base title="Articles" description={description}>
+  <div class="wrap">
+    <header class="page-intro">
+      <h1>Articles</h1>
+      <p>
+        Des explications sourcées, écrites pour comprendre. Chaque article indique son auteur, sa date et ses sources.
+        La relecture par un professionnel de santé est annoncée sur l’article quand elle a eu lieu.
+      </p>
+    </header>
+    <section class="section" aria-label="Liste des articles">
+      {
+        articles.length === 0 ? (
+          <p>Les premiers articles arrivent bientôt.</p>
+        ) : (
+          <div class="card-list">
+            {articles.map((article) => (
+              <ArticleCard
+                title={article.data.title}
+                description={article.data.description}
+                href={articlePath(article)}
+                date={article.data.date}
+                author={article.data.author}
+              />
+            ))}
+          </div>
+        )
+      }
+    </section>
+  </div>
+</Base>

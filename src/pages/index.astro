@@ -1,0 +1,135 @@
+---
+import Base from '../layouts/Base.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { articlePath, getArticles } from '../lib/articles';
+
+const articles = (await getArticles()).slice(0, 3);
+const description =
+  'Comprendre le diastasis, sans mythes ni culpabilité. Infos sourcées, bientôt relues par des pros de santé.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'DiastasisClub',
+  url: 'https://diastasisclub.com/',
+  description,
+  inLanguage: 'fr-FR',
+  publisher: {
+    '@type': 'Organization',
+    name: 'DiastasisClub',
+    url: 'https://diastasisclub.com/',
+    email: 'contact@diastasisclub.com',
+    logo: 'https://diastasisclub.com/brand/symbole.svg',
+  },
+};
+---
+
+<Base title="Comprendre le diastasis" description={description} jsonLd={jsonLd}>
+  <div class="wrap">
+    <section class="hero">
+      <img
+        class="hero-mark"
+        src="/brand/symbole.svg"
+        alt=""
+        width="136"
+        height="136"
+        aria-hidden="true"
+      />
+      <div class="hero-copy">
+        <h1>Comprendre le diastasis, sans mythes ni culpabilité.</h1>
+        <p class="lede">Infos sourcées, bientôt relues par des pros de santé.</p>
+        <p>
+          <a class="button" href="/articles/">Lire les articles</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="derniers-articles">
+      <div class="section-head">
+        <h2 id="derniers-articles">Les derniers articles</h2>
+        <a href="/articles/">Tous les articles</a>
+      </div>
+      {
+        articles.length === 0 ? (
+          <p>Les premiers articles arrivent bientôt.</p>
+        ) : (
+          <div class="card-list">
+            {articles.map((article) => (
+              <ArticleCard
+                title={article.data.title}
+                description={article.data.description}
+                href={articlePath(article)}
+                date={article.data.date}
+                author={article.data.author}
+                level="h3"
+              />
+            ))}
+          </div>
+        )
+      }
+    </section>
+
+    <section class="section" aria-labelledby="ce-que-fait">
+      <h2 id="ce-que-fait">Ce que DiastasisClub fait</h2>
+      <ul class="principles">
+        <li>
+          <h3>On informe</h3>
+          <p>Des explications sourcées sur le diastasis des grands droits, pour y voir plus clair.</p>
+        </li>
+        <li>
+          <h3>On ne remplace pas une consultation</h3>
+          <p>Le site aide à préparer des questions. Il ne prescrit pas, et il ne donne pas d’avis personnalisé.</p>
+        </li>
+        <li>
+          <h3>On ne promet pas de résultat</h3>
+          <p>Pas de méthode miracle, pas de culpabilité. La suite se décide avec un professionnel de santé.</p>
+        </li>
+      </ul>
+      <p><a href="/a-propos/">En savoir plus sur le média</a></p>
+    </section>
+
+    <section class="section" aria-labelledby="suivre">
+      <h2 id="suivre">Nous suivre</h2>
+      <div class="social-list">
+        <a
+          class="social-card"
+          href="https://www.instagram.com/diastasis.club/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="social-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+              <rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.7"></rect>
+              <circle cx="12" cy="12" r="3.6" stroke="currentColor" stroke-width="1.7"></circle>
+              <circle cx="17.2" cy="6.8" r="0.9" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span>
+            <span class="social-name">Instagram</span>
+            <span class="social-handle">@diastasis.club</span>
+          </span>
+          <span class="sr-only"> (nouvelle fenêtre)</span>
+        </a>
+        <a
+          class="social-card"
+          href="https://www.tiktok.com/@diastasis.club"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="social-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M14.2 3.2c.4 2.5 1.8 4.2 4.1 4.6v2.4c-1.4 0-2.7-.4-3.9-1.2v5.6c0 3.4-2.6 6.2-6.1 6.2S2.2 18 2.2 14.6c0-3.3 2.5-5.9 5.8-6.2v2.6c-1.5.3-2.6 1.6-2.6 3.2 0 1.8 1.4 3.3 3.2 3.3s3.3-1.5 3.3-3.4V3.2h2.3Z"
+              ></path>
+            </svg>
+          </span>
+          <span>
+            <span class="social-name">TikTok</span>
+            <span class="social-handle">@diastasis.club</span>
+          </span>
+          <span class="sr-only"> (nouvelle fenêtre)</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</Base>

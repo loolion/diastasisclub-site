@@ -1,0 +1,24 @@
+---
+import { formatDate, isoDate } from '../lib/dates';
+
+interface Props {
+  title: string;
+  description: string;
+  href: string;
+  date: Date;
+  author: string;
+  level?: 'h2' | 'h3';
+}
+
+const { title, description, href, date, author, level = 'h2' } = Astro.props;
+const Level = level;
+---
+
+<article class="card">
+  <time datetime={isoDate(date)}>{formatDate(date)}</time>
+  <Level>
+    <a href={href}>{title}</a>
+  </Level>
+  <p>{description}</p>
+  <p class="card-author">{author}</p>
+</article>

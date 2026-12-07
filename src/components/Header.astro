@@ -1,0 +1,42 @@
+---
+import Logo from './Logo.astro';
+
+const path = Astro.url.pathname;
+
+const items = [
+  {
+    href: '/articles/',
+    label: 'Articles',
+    current: path.startsWith('/articles'),
+  },
+  {
+    href: '/a-propos/',
+    label: 'À propos',
+    current: path.startsWith('/a-propos'),
+  },
+  {
+    href: '/contact/',
+    label: 'Contact',
+    current: path.startsWith('/contact'),
+  },
+];
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <Logo />
+    <nav aria-label="Navigation">
+      <ul class="nav-list">
+        {
+          items.map((item) => (
+            <li>
+              <a href={item.href} aria-current={item.current ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
