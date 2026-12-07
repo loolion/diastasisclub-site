@@ -20,4 +20,33 @@ const articles = defineCollection({
   }),
 });
 
-export const collections = { articles };
+// Fiches DiastasisClub Experts. Format : src/content/experts/README.md.
+// Le dossier ne contient aucune fiche tant qu’une personne n’a pas rejoint.
+const experts = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/experts' }),
+  schema: z.object({
+    name: z.string().trim().min(1),
+    profession: z.string().trim().min(1),
+    specialty: z.string().trim().min(1),
+    location: z.string().trim().min(1),
+    photo: z
+      .string()
+      .trim()
+      .min(1)
+      .refine(
+        (value) =>
+          (value.startsWith('/') && !value.startsWith('//')) || value.startsWith('https://'),
+        'Chemin du site (/...) ou URL https.',
+      )
+      .optional(),
+    bio: z.string().trim().min(1),
+    url: z
+      .string()
+      .url()
+      .refine((value) => value.startsWith('https://'), 'Le lien doit commencer par https://.')
+      .optional(),
+    joined: z.coerce.date(),
+  }),
+});
+
+export const collections = { articles, experts };

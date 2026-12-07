@@ -1,9 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import ArticleCard from '../components/ArticleCard.astro';
+import ExpertsGrid from '../components/ExpertsGrid.astro';
 import { articlePath, getArticles } from '../lib/articles';
+import { getExperts } from '../lib/experts';
 
 const articles = (await getArticles()).slice(0, 3);
+const experts = await getExperts();
 const description =
   'Comprendre le diastasis, sans mythes ni culpabilité. Infos sourcées, bientôt relues par des pros de santé.';
 
@@ -86,6 +89,14 @@ const jsonLd = {
         </li>
       </ul>
       <p><a href="/a-propos/">En savoir plus sur le média</a></p>
+    </section>
+
+    <section class="section" aria-labelledby="experts-accueil">
+      <div class="section-head">
+        <h2 id="experts-accueil">DiastasisClub Experts</h2>
+        <a href="/experts/">Voir le comité</a>
+      </div>
+      <ExpertsGrid experts={experts} joinHref="/experts/#rejoindre" />
     </section>
 
     <section class="section" aria-labelledby="suivre">
